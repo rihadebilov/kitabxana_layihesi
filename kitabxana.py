@@ -34,7 +34,8 @@ class Kitabxana():
         self.elaqe.commit()
     
     def elaqe_kes(self):
-        self.elaqe.close()
+        if self.elaqe:
+            self.elaqe.close()
     
     def kitab_var_mi(self, ad):
         self.cursor.execute("SELECT 1 FROM kitablar WHERE lower(ad) = lower(?)", (ad,))
@@ -56,7 +57,7 @@ class Kitabxana():
 
     def kitab_sorgula(self,ad):
         
-        self.cursor.execute("Select * From kitablar where ad = ?" , (ad,))
+        self.cursor.execute("Select * From kitablar where lower(ad) = lower(?)" , (ad,))
             
         kitablar = self.cursor.fetchall()
 
@@ -70,17 +71,24 @@ class Kitabxana():
         self.elaqe.commit()
 
     def kitab_sil(self,ad):
-        self.cursor.execute("Delete From kitablar where ad = ?",(ad,))
+        self.cursor.execute("Delete From kitablar where lower(ad) = lower(?)",(ad,))
         self.elaqe.commit()
 
     def cap_sayi_artir(self,ad,say):
-        self.cursor.execute("Select * From kitablar where ad = ?",(ad,))
+        self.cursor.execute("Select * From kitablar where lower(ad) = lower(?)",(ad,))
         kitablar = self.cursor.fetchall()
 
         cap_sayi = kitablar[0][4]
 
         cap_sayi = say + int(cap_sayi)
 
-        self.cursor.execute("Update kitablar set cap_sayi = ? where ad = ?",(cap_sayi,ad))
-
+        self.cursor.execute("Update kitablar set cap_sayi = ? where lower(ad) = lower(?)",(cap_sayi,ad))
+        
         self.elaqe.commit()
+    def deyer_al(self,sahe_adi):
+        while True:
+            deyer = input(f"{sahe_adi}: ").strip()
+            if not deyer:
+                print(f"XƏTA '{sahe_adi}' boş ola bilməz. Yenidən daxil edin.")
+                continue
+            return deyer
